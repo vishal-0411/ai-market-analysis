@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  LineChart,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
+import { LineChart, Line, ResponsiveContainer } from "recharts";
 
 interface SparklineProps {
   data: { close: number }[];
@@ -14,10 +9,10 @@ interface SparklineProps {
 
 export default function Sparkline({ data, positive }: SparklineProps) {
   const chartData = data.map((d, i) => ({ i, v: d.close }));
-  const color = positive ? "#22c55e" : "#ef4444";
+  const color     = positive ? "#4ADE80" : "#F87171";
 
   return (
-    <ResponsiveContainer width="100%" height={50}>
+    <ResponsiveContainer width="100%" height={42}>
       <LineChart data={chartData}>
         <Line
           type="monotone"
@@ -25,6 +20,7 @@ export default function Sparkline({ data, positive }: SparklineProps) {
           stroke={color}
           strokeWidth={1.5}
           dot={false}
+          strokeOpacity={0.8}
         />
       </LineChart>
     </ResponsiveContainer>
